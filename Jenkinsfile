@@ -1,4 +1,3 @@
-```groovy
 pipeline {
     agent any
 
@@ -20,7 +19,6 @@ pipeline {
         stage('Docker Build') {
             steps {
                 echo 'Building Docker image'
-
                 sh 'docker build -t spring-petclinic:latest .'
             }
         }
@@ -64,4 +62,3 @@ pipeline {
         }
     }
 }
-```
