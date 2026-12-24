@@ -47,6 +47,22 @@ pipeline {
             }
         }
     }
+stage('Kubernetes Deploy') {
+    steps {
+        echo 'Deploying Spring Petclinic to Kubernetes'
+
+        sh '''
+            kubectl apply -f spring-petclinic-deployment.yaml
+            kubectl apply -f service.yaml
+
+            kubectl rollout restart deployment/spring-petclinic
+            kubectl rollout status deployment/spring-petclinic --timeout=180s
+
+            kubectl get pods
+            kubectl get services
+        '''
+    }
+}
 
     post {
         success {
